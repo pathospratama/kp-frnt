@@ -45,7 +45,8 @@ export function DrivesView() {
 
   // ⭐ canManage = full access; member = read-only
   const canManage = canManageWorkspace(user);
-  const canConnect = canManage && (MAX_DRIVES === null || drives.length < MAX_DRIVES);
+  const canConnect =
+    canManage && (MAX_DRIVES === null || drives.length < MAX_DRIVES);
 
   const handleConnect = async () => {
     if (!canManage) {
@@ -70,6 +71,20 @@ export function DrivesView() {
       } else if (res.error === "forbidden") {
         toast.error(
           "Hanya owner atau super admin yang bisa connect Google Drive",
+        );
+      } else if (res.error === "unauthorized") {
+        toast.error("Sesi Anda sudah berakhir. Silakan login kembali.");
+      } else if (res.error === "popup_blocked") {
+        toast.info("Mengalihkan ke halaman login Google…");
+      } else if (res.error === "timeout") {
+        toast.error("Waktu koneksi Google Drive habis. Silakan coba lagi.");
+      } else if (res.error === "invalid_state") {
+        toast.error("Sesi OAuth tidak valid atau kedaluwarsa. Coba ulangi.");
+      } else if (res.error === "invalid_auth_url") {
+        toast.error("URL autentikasi Google tidak valid.");
+      } else if (res.error === "no_refresh_token") {
+        toast.error(
+          "Google tidak mengirim refresh token. Hapus akses aplikasi di akun Google lalu coba lagi.",
         );
       } else if (res.error && res.error !== "cancelled") {
         toast.error(`Gagal connect: ${res.error}`);
@@ -123,30 +138,25 @@ export function DrivesView() {
         const err = e as ApiError;
         const detail = err?.detail || err?.message || "";
         const isForceRequired =
-          err?.status === 400 &&
-          detail.toLowerCase().includes("force");
+          err?.status === 400 && detail.toLowerCase().includes("force");
 
         if (!isForceRequired) {
           throw e;
         }
 
-        showConfirm(
-          "Drive Masih Berisi File",
-          detail,
-          async () => {
-            try {
-              const res2 = await disconnectDrive(drive.id, true);
-              toast.success(res2.message || "Akun Drive dihapus");
-              await fetchDrives();
-              await fetchFiles();
-            } catch (err2: unknown) {
-              const e2 = err2 as ApiError;
-              toast.error(e2?.detail || "Gagal hapus drive");
-            } finally {
-              setDeletingId(null);
-            }
-          },
-        );
+        showConfirm("Drive Masih Berisi File", detail, async () => {
+          try {
+            const res2 = await disconnectDrive(drive.id, true);
+            toast.success(res2.message || "Akun Drive dihapus");
+            await fetchDrives();
+            await fetchFiles();
+          } catch (err2: unknown) {
+            const e2 = err2 as ApiError;
+            toast.error(e2?.detail || "Gagal hapus drive");
+          } finally {
+            setDeletingId(null);
+          }
+        });
       }
     } catch (e: unknown) {
       const err = e as ApiError;
