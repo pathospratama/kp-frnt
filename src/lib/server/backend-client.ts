@@ -3,9 +3,9 @@
  * Backend HTTP client untuk BFF proxy.
  *
  * Prinsip:
- * - Redirect 307/308 ditangani transparan oleh fetch (`redirect: "follow"`).
- * - JANGAN pakai `redirect: "manual"` — itu penyebab bug "redirect loop
- *   detected" palsu untuk redirect tunggal `/files` → `/files/`.
+ * - Redirect 307/308 default ditangani transparan oleh fetch (`redirect: "follow"`).
+ * - Untuk endpoint khusus seperti `/oauth/google/callback`, pemanggil dapat
+ *   meng-override `redirect: "manual"` agar respons 302/307 diteruskan ke browser.
  * - Retry exponential backoff HANYA untuk method idempotent (GET/HEAD/PUT/DELETE)
  *   pada status 502/503/504 atau error jaringan/timeout.
  * - Timeout per-path: upload lebih lama dari request biasa.
@@ -47,6 +47,8 @@ export interface BackendFetchOptions extends Omit<RequestInit, "redirect"> {
   timeoutMs?: number;
   /** Override jumlah retry (default: 2 untuk method idempotent, 0 untuk lainnya). */
   maxRetries?: number;
+  /** Override perilaku redirect fetch (default: "follow"). */
+  redirect?: RequestRedirect;
 }
 
 // ────────────────────────────────────────────────────────────
@@ -73,7 +75,12 @@ export async function backendFetch(
     (path.includes("/upload") ? UPLOAD_TIMEOUT_MS : DEFAULT_TIMEOUT_MS);
 
   // Strip opsi internal sebelum diteruskan ke fetch
-  const { timeoutMs: _t, maxRetries: _r, ...fetchInit } = opts;
+  const {
+    timeoutMs: _t,
+    maxRetries: _r,
+    redirect = "follow",
+    ...fetchInit
+  } = opts;
 
   let attempt = 0;
   let lastError: Error | null = null;
@@ -100,9 +107,10 @@ export async function backendFetch(
         ...fetchInit,
         method,
         timeoutMs,
+        redirect,
       });
 
-      // Kalau bukan retryable (termasuk 4xx, atau 5xx non-retryable), return
+      // Kalau bukan retryable (termasuk 3xx/4xx, atau 5xx non-retryable), return
       if (!RETRYABLE_STATUS.has(res.status) || !isIdempotent) {
         logger.info("backend_fetch_response", {
           method,
@@ -158,13 +166,13 @@ export async function backendFetch(
 }
 
 // ────────────────────────────────────────────────────────────
-// fetchWithTimeout — inti: `redirect: "follow"` + timeout via AbortController
+// fetchWithTimeout — redirect configurable (default "follow") + timeout
 // ────────────────────────────────────────────────────────────
 async function fetchWithTimeout(
   url: string,
   init: RequestInit & { timeoutMs: number },
 ): Promise<Response> {
-  const { timeoutMs, ...fetchInit } = init;
+  const { timeoutMs, redirect = "follow", ...fetchInit } = init;
 
   const controller = new AbortController();
   const timer = setTimeout(() => {
@@ -172,16 +180,10 @@ async function fetchWithTimeout(
   }, timeoutMs);
 
   try {
-    // ⭐ KUNCI: `redirect: "follow"`
-    //    - Fetch akan follow 307/308 transparan (method + body dipertahankan).
-    //    - Authorization header otomatis di-strip lintas-origin (aman).
-    //    - Tidak ada false-positive "redirect loop" untuk redirect tunggal.
-    //    - Kalau chain > 20 redirect (bawaan fetch), akan throw TypeError —
-    //      itu benar-benar loop, biarkan error-nya naik.
     const res = await fetch(url, {
       ...fetchInit,
       signal: controller.signal,
-      redirect: "follow",
+      redirect,
     });
 
     return res;
