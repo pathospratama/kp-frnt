@@ -65,25 +65,25 @@ const WHITELIST: Rule[] = [
   { method: "POST", pattern: /^\/auth\/exchange-oauth-code$/, public: true },
 
   // Profile
-  { method: "GET",   pattern: /^\/profile\/?$/ },
-  { method: "GET",   pattern: /^\/profile\/me$/ },
-  { method: "PATCH", pattern: /^\/profile\/me$/ },
-  { method: "PATCH", pattern: /^\/profile\/personal$/ },
-  { method: "PATCH", pattern: /^\/profile\/professional$/ },
-  { method: "PATCH", pattern: /^\/profile\/preferences$/ },
-  { method: "GET",   pattern: /^\/profile\/notifications$/ },
-  { method: "PATCH", pattern: /^\/profile\/notifications$/ },
-  { method: "GET",   pattern: /^\/profile\/account-stats$/ },
-  { method: "GET",   pattern: /^\/profile\/my-uploads$/ },
-  { method: "GET",   pattern: /^\/profile\/my-edits$/ },
-  { method: "GET",   pattern: /^\/profile\/sessions$/ },
-  { method: "DELETE",pattern: /^\/profile\/sessions$/ },
-  { method: "DELETE",pattern: new RegExp(`^/profile/sessions/${ID}$`) },
-  { method: "GET",   pattern: /^\/profile\/activity$/ },
-  { method: "POST",  pattern: /^\/profile\/track-page$/ },
-  { method: "GET",   pattern: /^\/profile\/page-views$/ },
-  { method: "GET",   pattern: /^\/profile\/storage$/ },
-  { method: "POST",  pattern: /^\/profile\/change-password$/ },
+  { method: "GET",    pattern: /^\/profile\/?$/ },
+  { method: "GET",    pattern: /^\/profile\/me$/ },
+  { method: "PATCH",  pattern: /^\/profile\/me$/ },
+  { method: "PATCH",  pattern: /^\/profile\/personal$/ },
+  { method: "PATCH",  pattern: /^\/profile\/professional$/ },
+  { method: "PATCH",  pattern: /^\/profile\/preferences$/ },
+  { method: "GET",    pattern: /^\/profile\/notifications$/ },
+  { method: "PATCH",  pattern: /^\/profile\/notifications$/ },
+  { method: "GET",    pattern: /^\/profile\/account-stats$/ },
+  { method: "GET",    pattern: /^\/profile\/my-uploads$/ },
+  { method: "GET",    pattern: /^\/profile\/my-edits$/ },
+  { method: "GET",    pattern: /^\/profile\/sessions$/ },
+  { method: "DELETE", pattern: /^\/profile\/sessions$/ },
+  { method: "DELETE", pattern: new RegExp(`^/profile/sessions/${ID}$`) },
+  { method: "GET",    pattern: /^\/profile\/activity$/ },
+  { method: "POST",   pattern: /^\/profile\/track-page$/ },
+  { method: "GET",    pattern: /^\/profile\/page-views$/ },
+  { method: "GET",    pattern: /^\/profile\/storage$/ },
+  { method: "POST",   pattern: /^\/profile\/change-password$/ },
 
   // OAuth
   { method: "GET", pattern: /^\/oauth\/google\/connect$/ },
@@ -166,16 +166,16 @@ const WHITELIST: Rule[] = [
   { method: "GET",  pattern: new RegExp(`^/conversions/files/${ID}/lineage$`) },
 
   // Scan
-  { method: "POST", pattern: /^\/scan\/sessions$/ },
-  { method: "GET",  pattern: /^\/scan\/sessions$/ },
-  { method: "GET",  pattern: /^\/scan\/sessions\/[A-Za-z0-9_-]+$/ },
-  { method: "PATCH",pattern: /^\/scan\/sessions\/[A-Za-z0-9_-]+$/ },
-  { method: "DELETE",pattern: /^\/scan\/sessions\/[A-Za-z0-9_-]+$/ },
-  { method: "POST", pattern: /^\/scan\/sessions\/[A-Za-z0-9_-]+\/pages$/ },
-  { method: "PATCH",pattern: /^\/scan\/sessions\/[A-Za-z0-9_-]+\/pages\/[A-Za-z0-9_-]+$/ },
-  { method: "DELETE",pattern: /^\/scan\/sessions\/[A-Za-z0-9_-]+\/pages\/[A-Za-z0-9_-]+$/ },
-  { method: "POST", pattern: /^\/scan\/sessions\/[A-Za-z0-9_-]+\/pages\/reorder$/ },
-  { method: "POST", pattern: /^\/scan\/sessions\/[A-Za-z0-9_-]+\/process$/ },
+  { method: "POST",   pattern: /^\/scan\/sessions$/ },
+  { method: "GET",    pattern: /^\/scan\/sessions$/ },
+  { method: "GET",    pattern: /^\/scan\/sessions\/[A-Za-z0-9_-]+$/ },
+  { method: "PATCH",  pattern: /^\/scan\/sessions\/[A-Za-z0-9_-]+$/ },
+  { method: "DELETE", pattern: /^\/scan\/sessions\/[A-Za-z0-9_-]+$/ },
+  { method: "POST",   pattern: /^\/scan\/sessions\/[A-Za-z0-9_-]+\/pages$/ },
+  { method: "PATCH",  pattern: /^\/scan\/sessions\/[A-Za-z0-9_-]+\/pages\/[A-Za-z0-9_-]+$/ },
+  { method: "DELETE", pattern: /^\/scan\/sessions\/[A-Za-z0-9_-]+\/pages\/[A-Za-z0-9_-]+$/ },
+  { method: "POST",   pattern: /^\/scan\/sessions\/[A-Za-z0-9_-]+\/pages\/reorder$/ },
+  { method: "POST",   pattern: /^\/scan\/sessions\/[A-Za-z0-9_-]+\/process$/ },
 
   // ============================================================
   // NEWS BRIDGE — /news/* (admin-only di backend via require_news_admin)
@@ -196,20 +196,20 @@ const WHITELIST: Rule[] = [
   { method: "DELETE", pattern: /^\/news\/thumbnail$/ },
 
   // Master data (admin)
-  { method: "GET",    pattern: /^\/news\/categories$/ },
-  { method: "GET",    pattern: /^\/news\/commissions$/ },
-  { method: "GET",    pattern: /^\/news\/factions$/ },
-  { method: "GET",    pattern: /^\/news\/dapils$/ },
-  { method: "GET",    pattern: /^\/news\/members$/ },
-  { method: "GET",    pattern: /^\/news\/sources$/ },
-  { method: "GET",    pattern: /^\/news\/meta\/options$/ },
+  { method: "GET", pattern: /^\/news\/categories$/ },
+  { method: "GET", pattern: /^\/news\/commissions$/ },
+  { method: "GET", pattern: /^\/news\/factions$/ },
+  { method: "GET", pattern: /^\/news\/dapils$/ },
+  { method: "GET", pattern: /^\/news\/members$/ },
+  { method: "GET", pattern: /^\/news\/sources$/ },
+  { method: "GET", pattern: /^\/news\/meta\/options$/ },
 
   // Dashboard stats
-  { method: "GET",    pattern: /^\/news\/stats$/ },
-  { method: "GET",    pattern: /^\/news\/rankings\/members$/ },
-  { method: "GET",    pattern: /^\/news\/clusters$/ },
-  { method: "GET",    pattern: /^\/news\/scrape-runs$/ },
-  { method: "GET",    pattern: /^\/news\/health$/ },
+  { method: "GET", pattern: /^\/news\/stats$/ },
+  { method: "GET", pattern: /^\/news\/rankings\/members$/ },
+  { method: "GET", pattern: /^\/news\/clusters$/ },
+  { method: "GET", pattern: /^\/news\/scrape-runs$/ },
+  { method: "GET", pattern: /^\/news\/health$/ },
 
   // Transfer
   { method: "POST", pattern: /^\/transfer\/request$/ },
@@ -230,9 +230,20 @@ const WHITELIST: Rule[] = [
 ];
 
 // ────────────────────────────────────────────────────────────
-// CSRF
+// CSRF & ORIGIN HELPERS
 // ────────────────────────────────────────────────────────────
 const SAFE_METHODS = new Set<Method>(["GET", "HEAD", "OPTIONS"]);
+const REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308]);
+
+function getExpectedOrigin(req: NextRequest): string {
+  const host =
+    req.headers.get("x-forwarded-host")?.split(",")[0]?.trim() ||
+    req.headers.get("host");
+  const proto =
+    req.headers.get("x-forwarded-proto")?.split(",")[0]?.trim() ||
+    req.nextUrl.protocol.replace(":", "");
+  return host ? `${proto}://${host}` : req.nextUrl.origin;
+}
 
 function verifySameOrigin(req: NextRequest): boolean {
   const origin = req.headers.get("origin");
@@ -314,22 +325,30 @@ async function rateLimit(ip: string, isMutation: boolean): Promise<boolean> {
 // ────────────────────────────────────────────────────────────
 const SENSITIVE_KEYS = new Set([
   // Auth tokens (HARUS di-strip dari response)
-  "access_token", "refresh_token", "id_token", "sid",
-  "token_type", "expires_in",
+  "access_token",
+  "refresh_token",
+  "id_token",
+  "sid",
+  "token_type",
+  "expires_in",
   // Password & secret
-  "password", "password_hash", "secret",
-  "api_key", "service_key", "private_key",
+  "password",
+  "password_hash",
+  "secret",
+  "api_key",
+  "service_key",
+  "private_key",
   // ⚠️ JANGAN tambahkan "token" di sini — share pakai field "token"
   // ⚠️ JANGAN tambahkan "expires_at" di sini — share butuh info expiry
 ]);
 
 const URL_SCRUB = [
   /https?:\/\/[a-z0-9-]+\.up\.railway\.app[^\s"']*/gi,
-  /https?:\/\/[^\s"']*\.supabase\.co[^\s"']*/gi,
-  /https?:\/\/[^\s"']*\.vercel\.app[^\s"']*/gi,
-  /https?:\/\/[^\s"']*\.fly\.dev[^\s"']*/gi,
-  /https?:\/\/[^\s"']*\.internal[^\s"']*/gi,
-  /https?:\/\/[^\s"']*\.local[^\s"']*/gi,
+  /https?:\/\/[^/\s"'?#&]*\.supabase\.co[^\s"']*/gi,
+  /https?:\/\/[^/\s"'?#&]*\.vercel\.app[^\s"']*/gi,
+  /https?:\/\/[^/\s"'?#&]*\.fly\.dev[^\s"']*/gi,
+  /https?:\/\/[^/\s"'?#&]*\.internal[^\s"']*/gi,
+  /https?:\/\/[^/\s"'?#&]*\.local[^\s"']*/gi,
   /\b(?:10|127)\.\d{1,3}\.\d{1,3}\.\d{1,3}(?::\d+)?\b/g,
   /\b192\.168\.\d{1,3}\.\d{1,3}(?::\d+)?\b/g,
   /\b172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}(?::\d+)?\b/g,
@@ -393,10 +412,6 @@ async function handle(req: NextRequest, ctx: Ctx): Promise<NextResponse> {
   const reqId = crypto.randomUUID().slice(0, 8);
 
   // ⭐ FIX: Forward query string dari URL asli ke backend
-  //    Tanpa ini, query params (?hard=true, ?page=1, ?limit=20, dll)
-  //    hilang saat proxy forward ke backend.
-  //    Contoh: DELETE /news/articles/{id}?hard=true → backend akan terima
-  //            /news/articles/{id} saja (query hilang) → hard delete tidak jalan.
   const queryString = req.nextUrl.search || "";
   const joinedWithQuery = queryString ? `${joined}${queryString}` : joined;
 
@@ -413,7 +428,11 @@ async function handle(req: NextRequest, ctx: Ctx): Promise<NextResponse> {
   if (noop) {
     try {
       const body = await req.json().catch(() => ({}));
-      logger.info("analytics_event", { path: joined, body, ip: getClientIp(req) });
+      logger.info("analytics_event", {
+        path: joined,
+        body,
+        ip: getClientIp(req),
+      });
     } catch {
       /* ignore */
     }
@@ -472,13 +491,13 @@ async function handle(req: NextRequest, ctx: Ctx): Promise<NextResponse> {
   }
 
   const headers = new Headers();
-    const SAFE_REQ_HEADERS = [
+  const SAFE_REQ_HEADERS = [
     "content-type",
     "accept",
     "accept-language",
-   "user-agent",        // ⭐ WAJIB — UA parser backend butuh ini
-   "x-forwarded-for",   // ⭐ IP klien asli
-   "x-real-ip",         // ⭐ fallback IP
+    "user-agent",      // ⭐ WAJIB — UA parser backend butuh ini
+    "x-forwarded-for", // ⭐ IP klien asli
+    "x-real-ip",       // ⭐ fallback IP
     "if-match",
     "if-none-match",
     "range",
@@ -505,19 +524,25 @@ async function handle(req: NextRequest, ctx: Ctx): Promise<NextResponse> {
     }
   }
 
+  const isOAuthCallback = joined === "/oauth/google/callback";
+
   let upstream: Response;
   try {
-    // ⭐ FIX: pakai joinedWithQuery (dengan query string) — bukan joined
     upstream = await backendFetch(joinedWithQuery, {
       method,
       headers,
       body,
+      redirect: isOAuthCallback ? "manual" : "follow",
+      maxRetries: isOAuthCallback ? 0 : undefined,
     });
   } catch (err) {
     const e = (err as Error).message;
     const status =
-      e === "backend_timeout" ? 504 :
-      e === "backend_not_configured" ? 503 : 502;
+      e === "backend_timeout"
+        ? 504
+        : e === "backend_not_configured"
+          ? 503
+          : 502;
     logger.error("proxy_upstream_error", { reqId, path: joined, err: e });
     return NextResponse.json(safeClientError(status), {
       status,
@@ -550,9 +575,77 @@ async function handle(req: NextRequest, ctx: Ctx): Promise<NextResponse> {
   respHeaders.set("x-request-id", reqId);
   respHeaders.set("x-proxy", "bff");
 
+  // ⭐ Teruskan redirect OAuth callback langsung ke browser (origin sendiri saja)
+  if (isOAuthCallback && REDIRECT_STATUSES.has(upstream.status)) {
+    const loc = upstream.headers.get("location");
+    const expectedOrigin = getExpectedOrigin(req);
+    if (loc) {
+      let target: URL | null = null;
+      try {
+        target = new URL(loc, expectedOrigin);
+      } catch {
+        target = null;
+      }
+
+      if (target && target.origin === expectedOrigin) {
+        const redirectHeaders = new Headers({
+          "cache-control": "no-store, no-cache, must-revalidate, private",
+          "x-content-type-options": "nosniff",
+          "x-request-id": reqId,
+          "x-proxy": "bff",
+        });
+        return NextResponse.redirect(target.toString(), {
+          status: upstream.status,
+          headers: redirectHeaders,
+        });
+      }
+
+      logger.warn("oauth_redirect_origin_mismatch", {
+        reqId,
+        targetOrigin: target?.origin ?? "invalid",
+        expectedOrigin,
+      });
+    }
+
+    return NextResponse.json(
+      { message: "Redirect autentikasi tidak valid." },
+      { status: 502, headers: respHeaders },
+    );
+  }
+
   const contentType = (
     upstream.headers.get("content-type") ?? ""
   ).toLowerCase();
+
+  // ⭐ Jangan jalankan scrubText() pada auth_url Google OAuth yang sudah terverifikasi
+  if (
+    joined === "/oauth/google/connect" &&
+    method === "GET" &&
+    upstream.ok &&
+    contentType.includes("application/json")
+  ) {
+    try {
+      const json = (await upstream.json()) as { auth_url?: unknown };
+      if (
+        typeof json?.auth_url === "string" &&
+        json.auth_url.startsWith("https://accounts.google.com/")
+      ) {
+        const parsed = new URL(json.auth_url);
+        if (parsed.origin === "https://accounts.google.com") {
+          return NextResponse.json(
+            { auth_url: json.auth_url },
+            { status: upstream.status, headers: respHeaders },
+          );
+        }
+      }
+    } catch {
+      /* fallthrough to 502 */
+    }
+    return NextResponse.json(
+      { message: "URL autentikasi tidak valid." },
+      { status: 502, headers: respHeaders },
+    );
+  }
 
   if (joined === "/auth/login" && upstream.ok) {
     try {
